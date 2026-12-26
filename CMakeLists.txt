@@ -177,12 +177,6 @@ FetchContent_Declare(
 )
 
 FetchContent_Declare(
-        discord-rpc
-        GIT_REPOSITORY https://github.com/EclipseMenu/discord-presence.git
-        GIT_TAG main
-)
-
-FetchContent_Declare(
         rift
         GIT_REPOSITORY https://github.com/EclipseMenu/rift.git
         GIT_TAG v2.0.2
