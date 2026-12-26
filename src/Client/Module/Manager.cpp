@@ -54,7 +54,6 @@
 #include "Modules/Hitbox/Hitbox.hpp"
 #include "Modules/NoHurtCam/NoHurtCam.hpp"
 #include "Modules/CommandHotkey/CommandHotkey.hpp"
-#include "Modules/Misc/DiscordRPC/DiscordRPCListener.hpp"
 #include "Modules/HiveUtils/HiveUtils.hpp"
 #include "Modules/Misc/HiveModeCatcher/HiveModeCatcherListener.hpp"
 #include "Modules/HitPing/HitPing.hpp"
