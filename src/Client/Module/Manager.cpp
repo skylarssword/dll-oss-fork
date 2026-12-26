@@ -347,7 +347,6 @@ void ModuleManager::initialize() {
 	if (!VersionUtils::checkAboveOrEqual(21, 60)) {
 		addService<PackChanger>();
 	}
-	addService<DiscordRPCListener>();
 	addService<UninjectListener>();
 	addService<SaveConfigListener>();
 	addService<CentreCursorListener>();
