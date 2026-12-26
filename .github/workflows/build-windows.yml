@@ -1,0 +1,38 @@
+name: Build DLL (GitHub Windows)
+
+on:
+  workflow_dispatch:
+    inputs:
+      build_type:
+        description: Build type (Debug skips the Minecraft version check)
+        type: choice
+        options: [Debug, Release]
+        default: Debug
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Configure and build with MSVC
+        shell: cmd
+        run: |
+          set "PATH=%PATH%;%ProgramFiles(x86)%\Microsoft Visual Studio\Installer"
+          for /f "usebackq delims=" %%i in (`vswhere -latest -property installationPath`) do set "VSDIR=%%i"
+          call "%VSDIR%\Common7\Tools\VsDevCmd.bat" -arch=x64 -host_arch=x64
+          cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=${{ inputs.build_type }} -DCMAKE_C_COMPILER=cl -DCMAKE_CXX_COMPILER=cl -DCMAKE_POLICY_VERSION_MINIMUM=3.5
+          if errorlevel 1 exit /b 1
+          cmake --build build
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Flarial_DLL_${{ inputs.build_type }}
+          path: |
+            build/Flarial.dll
+            build/Flarial.pdb
+          if-no-files-found: error
